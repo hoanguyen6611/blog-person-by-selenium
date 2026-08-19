@@ -1,0 +1,72 @@
+name: Selenium UI Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      groups:
+        description: "TestNG groups to run (blank = all)"
+        required: false
+        default: ""
+      excludedGroups:
+        description: "TestNG groups to exclude"
+        required: false
+        default: "authenticated"
+
+jobs:
+  selenium-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: "17"
+          distribution: "temurin"
+          cache: maven
+
+      - name: Set up Chrome
+        uses: browser-actions/setup-chrome@v1
+        with:
+          chrome-version: stable
+
+      - name: Run tests (Chrome, headless)
+        run: >
+          mvn clean test
+          -Dbrowser=chrome
+          -Dheadless=true
+          -Dgroups=${{ github.event.inputs.groups || '' }}
+          -DexcludedGroups=${{ github.event.inputs.excludedGroups || 'authenticated' }}
+
+      - name: Upload Surefire reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: surefire-reports
+          path: target/surefire-reports/
+          retention-days: 14
+
+      - name: Upload failure screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: target/screenshots/
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Upload Allure results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: allure-results
+          path: target/allure-results/
+          if-no-files-found: ignore
+          retention-days: 14

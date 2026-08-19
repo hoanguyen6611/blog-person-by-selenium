@@ -1,0 +1,12 @@
+target/
+*.class
+.idea/
+*.iml
+.vscode/
+.DS_Store
+allure-results/
+allure-report/
+test-output/
+logs/
+*.log
+.mvn/

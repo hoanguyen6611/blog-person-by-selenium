@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="BlogPersonSuite" verbose="1" parallel="classes" thread-count="3">
+
+    <listeners>
+        <listener class-name="com.blogperson.automation.tests.listeners.TestListener"/>
+        <listener class-name="io.qameta.allure.testng.AllureTestNg"/>
+    </listeners>
+
+    <!--
+        Group membership is set per-@Test in the test classes (smoke, regression,
+        navigation, search, localization, responsive, negative, authenticated).
+        This suite runs everything by default; use Maven CLI overrides to filter:
+          mvn clean test -Dgroups=smoke
+          mvn clean test -DexcludedGroups=authenticated
+    -->
+    <test name="BlogPersonTests">
+        <classes>
+            <class name="com.blogperson.automation.tests.HomeTest"/>
+            <class name="com.blogperson.automation.tests.NavigationTest"/>
+            <class name="com.blogperson.automation.tests.LanguageTest"/>
+            <class name="com.blogperson.automation.tests.PostsTest"/>
+            <class name="com.blogperson.automation.tests.AboutTest"/>
+            <class name="com.blogperson.automation.tests.InformationTest"/>
+            <class name="com.blogperson.automation.tests.CmsTest"/>
+            <class name="com.blogperson.automation.tests.NewPostTest"/>
+            <class name="com.blogperson.automation.tests.ResponsiveTest"/>
+        </classes>
+    </test>
+</suite>
